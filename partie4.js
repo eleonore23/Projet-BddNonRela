@@ -21,7 +21,39 @@ print("=== 4.2 requête 4 (avec tri) ===");
 // ===== 4.3 Règle ESR =====
 print("=== 4.3 – trajets électriques d'un usager, du plus récent au plus ancien ===");
 // Deux index composés aux ordres différents, comparés avec hint.
-// TODO
+db.trajets.createIndex({
+  "usager_id": 1,
+  "velo.type": 1,
+  "depart.date": -1
+});
+
+db.trajets.createIndex({
+  "depart.date": -1,
+  "usager_id": 1,
+  "velo.type": 1
+});
+
+db.trajets.find({
+  usager_id: "U00001",
+  "velo.type": "electrique"
+}).sort({
+  "depart.date": -1
+}).hint({
+  "usager_id": 1,
+  "velo.type": 1,
+  "depart.date": -1
+}).explain("executionStats")
+
+db.trajets.find({
+  usager_id: "U00001",
+  "velo.type": "electrique"
+}).sort({
+  "depart.date": -1
+}).hint({
+  "depart.date": -1,
+  "usager_id": 1,
+  "velo.type": 1
+}).explain("executionStats")
 
 // ===== 4.4 Index particuliers =====
 print("=== 4.4 – index unique sur usagers.email ===");
