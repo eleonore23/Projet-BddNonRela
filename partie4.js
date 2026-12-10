@@ -42,7 +42,7 @@ db.trajets.find({
   "usager_id": 1,
   "velo.type": 1,
   "depart.date": -1
-}).explain("executionStats")
+}).explain("executionStats");
 
 db.trajets.find({
   usager_id: "U00001",
@@ -53,12 +53,12 @@ db.trajets.find({
   "depart.date": -1,
   "usager_id": 1,
   "velo.type": 1
-}).explain("executionStats")
+}).explain("executionStats");
 
 // ===== 4.4 Index particuliers =====
 print("=== 4.4 – index unique sur usagers.email ===");
 // À tester d'abord sur la base NON nettoyée, puis après nettoyage.
-// TODO
+db.usagers.createIndex({ "email": 1 }, { unique: true });
 
 print("=== 4.4 – index sur usagers.badges ===");
 // TODO
