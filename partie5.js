@@ -15,8 +15,23 @@ print("=== 5.1 – comptages avant / après ===");
 
 // ===== 5.2 Sécurité (sur une instance à part) =====
 print("=== 5.2 – création des trois comptes ===");
-// TODO : compte application, compte analyste, compte sauvegarde
-// Puis activation de l'authentification et tests, captures dans captures/partie5/
+// Instance à part sur le port 27018 (dossier PROJET\data\auth).
+// 1) Création des comptes AVANT d'activer l'authentification :
+// use admin
+// db.createUser({ user: "admin", pwd: "<mot de passe>", roles: [ { role: "userAdminAnyDatabase", db: "admin" } ] })
+// db.createUser({ user: "sauvegarde", pwd: "<mot de passe>", roles: [ { role: "backup", db: "admin" } ] })
+// use velocite
+// db.createUser({ user: "app_velocite", pwd: "<mot de passe>", roles: [ { role: "readWrite", db: "velocite" } ] })
+// db.createUser({ user: "analyste", pwd: "<mot de passe>", roles: [ { role: "read", db: "velocite" } ] })
+//
+// 2) Relance du serveur avec --auth :
+// mongod.exe --port 27018 --dbpath "...\PROJET\data\auth" --auth
+//
+// 3) Tests (captures/partie5/5.2_*.png) :
+// sans compte   : findOne refusé (requires authentication)
+// analyste      : findOne OK, insertOne refusé (not authorized)
+// app_velocite  : insertOne et deleteOne OK, createUser refusé
+// sauvegarde    : lecture OK, insertOne refusé (connexion avec authSource=admin)
 
 // ===== 5.3 Réplication =====
 // Replica set local à 3 membres, nommé velociteRS.
