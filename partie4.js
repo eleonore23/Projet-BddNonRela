@@ -61,7 +61,7 @@ print("=== 4.4 – index unique sur usagers.email ===");
 db.usagers.createIndex({ "email": 1 }, { unique: true });
 
 print("=== 4.4 – index sur usagers.badges ===");
-// TODO
+db.usagers.createIndex({ "badges": 1 });
 
 // ===== 4.5 Coût =====
 print("=== 4.5 – taille des index de trajets ===");
