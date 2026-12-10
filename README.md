@@ -1,2 +1,2 @@
-# Projet-Base-de-donn-e-Non-Relationnelle-
+# Projet-Bdd-Non-Relationnelle
 Projet BDD NonRela
