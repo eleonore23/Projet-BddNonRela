@@ -75,6 +75,6 @@ db.trajets.aggregate([
 ]);
 
 // Export CSV, dans un terminal :
-//   mongoexport --db velocite --collection ml_trajets --type=csv --fields <liste> --out ml_trajets.csv
+//   mongoexport --db=velocite --collection=ml_trajets --type=csv --fields=heure,jour_semaine,mois,type_velo,meteo,distance_km,formule,age,quartier_depart,duree_min --out=ml_trajets.csv
 
 // 6.2 : voir ml_velocite.ipynb
