@@ -6,12 +6,18 @@
 db = db.getSiblingDB("velocite");
 
 // ===== 5.1 Sauvegarde =====
-// Terminal :
-//   mongodump --db velocite --archive=velocite.gz --gzip
-//   (suppression de la collection avis ci-dessous)
-//   mongorestore --archive=velocite.gz --gzip --nsInclude="velocite.avis"
-print("=== 5.1 – comptages avant / après ===");
-// TODO
+// Outils : MongoDB Database Tools 100.20.1, rangés dans PROJET\outils\database-tools
+// 1) Sauvegarde de la base nettoyée (PowerShell) :
+//   & "...\outils\database-tools\bin\mongodump.exe" --uri="mongodb://localhost:27021,localhost:27022,localhost:27023/?replicaSet=velociteRS" --db velocite --archive="...\PROJET\sauvegardes\velocite_propre.gz" --gzip
+//   -> 120 stations, 3000 avis, 5000 usagers, 199708 trajets
+// 2) Suppression de avis (mongosh) :
+//   db.avis.countDocuments()  -> 3000
+//   db.avis.drop()            -> true
+//   db.avis.countDocuments()  -> 0
+// 3) Restauration de avis seule (PowerShell) :
+//   & "...\outils\database-tools\bin\mongorestore.exe" --uri="mongodb://localhost:27021,localhost:27022,localhost:27023/?replicaSet=velociteRS" --archive="...\PROJET\sauvegardes\velocite_propre.gz" --gzip --nsInclude="velocite.avis"
+//   -> 3000 document(s) restored successfully, 0 failed
+//   db.avis.countDocuments()  -> 3000
 
 // ===== 5.2 Sécurité (sur une instance à part) =====
 print("=== 5.2 – création des trois comptes ===");
