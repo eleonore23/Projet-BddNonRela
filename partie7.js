@@ -12,8 +12,7 @@ db = db.getSiblingDB("velocite");
 print("=== R1 ===");
 // TODO
 
-// =====================================================================
-// R2 Transactions multi-documents – Eleonore
+
 // =====================================================================
 // R2 Transactions multi-documents – Eleonore
 // Source : https://www.mongodb.com/docs/manual/core/transactions/
@@ -56,8 +55,26 @@ print("=== R3 ===");
 // TODO
 
 // =====================================================================
-// R4 Change streams – Eleonore
-// Sources :
+// R4 (a) Change streams – Eleonore
+// Source : https://www.mongodb.com/docs/manual/changeStreams/
+// À exécuter sur le replica set velociteRS (partie 5.3).
 // =====================================================================
 print("=== R4 ===");
-// TODO
+db = db.getSiblingDB("velocite");
+
+// Écoute des nouveaux trajets qui signalent au moins un incident
+const cs = db.trajets.watch([
+  { $match: { operationType: "insert", "fullDocument.incidents.0": { $exists: true } } }
+]);
+
+// Deux trajets de test : un avec incident, un sans
+db.trajets.insertOne({ usager_id: "U00001", velo: { id: "V0001", type: "electrique" },
+  duree_min: 12, meteo: "soleil", incidents: [ { type: "freins", signale_a: new Date() } ], test_r4: true });
+db.trajets.insertOne({ usager_id: "U00002", velo: { id: "V0002", type: "mecanique" },
+  duree_min: 8, meteo: "pluie", test_r4: true });
+
+printjson(cs.tryNext());   // attendu : l'insertion du trajet avec incident (freins)
+printjson(cs.tryNext());   // attendu : null, le trajet sans incident est filtré
+
+cs.close();
+db.trajets.deleteMany({ test_r4: true });   // nettoyage : deletedCount 2
