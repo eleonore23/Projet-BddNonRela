@@ -64,11 +64,20 @@ print("=== 5.2 – création des trois comptes ===");
 // 4) Vérification : 1 PRIMARY et 2 SECONDARY (captures/partie5/5.3_rs_status.png)
 //   rs.status().members.map(m => m.name + " : " + m.stateStr)
 //
-// 5) Chargement de la base : generer_velocite.js exécuté sur le primary.
+// 5) Chargement de la base : generer_velocite.js puis nettoyage.js (Sara), exécutés via
+//    la connexion au replica set mongodb://localhost:27021,localhost:27022,localhost:27023/?replicaSet=velociteRS
+//    -> 120 stations, 5000 usagers, 199708 trajets, 3000 avis
 //
-// TODO (tâche 20, ce soir) : restaurer la base nettoyée, arrêter le primary pendant des
-// insertions, observer l'élection, vérifier que l'ancien primary revient en secondary.
-
+// 6) Test de panne :
+//   boucle de 120 insertions (une par seconde, champ test_53: true)
+//   arrêt du primary 27021 (Ctrl+C) pendant la boucle
+//   -> nouveau primary élu, les insertions reprennent (db.hello().primary)
+//   relance de 27021 -> il revient en SECONDARY (rs.status)
+//   lecture directe sur 27021 (readPreference=secondaryPreferred) : 120 trajets de test -> rattrapage OK
+//   nettoyage : db.trajets.deleteMany({ test_53: true }) -> 120 supprimés, 199708 trajets
+// Remarque : pendant la panne, rs.status() renvoyait « Invalid UTF-8 string in BSON document »
+// (message d'erreur Windows en français sur le membre arrêté) ; nous avons utilisé db.hello().
+//
 // ===== 5.4 Passage à l'échelle =====
 // Clé choisie pour trajets : { ville: 1, usager_id: 1 } (ajout d'un champ ville).
 //
