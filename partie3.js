@@ -5,54 +5,64 @@
 
 db = db.getSiblingDB("velocite");
 
-// ===== 3.1 Pipelines d'agrégation =====
-print("=== 3.1 a – trajets et durée moyenne par type de vélo et météo ===");
-// TODO
 
-print("=== 3.1 b – 5 stations de départ les plus fréquentées (nom, quartier) ===");
-// TODO
+%%javascript
+// 3.1 - Pipeline d'aggrégation
+// a. nombre de trajets et durée moyenne, par type de vélo et par météo ;
+db.trajets.aggregate([{$group:{_id:{type_velo:"$velo.type",meteo:"$meteo"},nombre_trajets:{$sum:1},duree_moyenne:{$avg:"$duree_min"}}}])
 
-print("=== 3.1 c – répartition par heure de départ ===");
-// TODO
+// b. les 5 stations de départ les plus fréquentées, avec leur nom et leur quartier ;
+db.trajets.aggregate([{$group:{_id:"$depart.station_id",nombre_depart:{$sum:1}}},{$sort:{nombre_depart:-1}},{$limit:5},{$lookup:{from:"stations",localField:"_id",foreignField:"_id",as:"station"}},{$unwind:"$station"},{$project:{_id:0,nom:"$station.nom",quartier:"$station.quartier",nombre_depart:1}}])
 
-print("=== 3.1 d – chiffre d'affaires par mois de 2025 ===");
-// TODO
+// c. la répartition des trajets selon l'heure de départ : retrouvez-vous des heures de pointe ?
+db.trajets.aggregate([{$group:{_id:{$hour:{date:"$depart.date",timezone:"Europe/Paris"}},nombre_trajets:{$sum:1}}},{$sort:{nombre_trajets:-1}}])
 
-print("=== 3.1 e – 3 types d'incidents les plus fréquents ===");
-// TODO
+// d. le chiffre d'affaires de chaque mois de 2025 ;
+db.trajets.aggregate([{$match:{"depart.date":{$gte:ISODate("2025-01-01"),$lt:ISODate("2026-01-01")}}},{$group:{_id:{$month:"$depart.date"},chiffre_affaires:{$sum:"$prix"}}},{$sort:{_id:1}}])
 
-print("=== 3.1 f – par formule : usagers, âge moyen, trajets par usager ===");
-// Attention : $lookup lent sans index, voir le sens de la jointure avec Mihary.
-// TODO
+// e. les 3 types d'incidents les plus fréquents ;
+db.trajets.aggregate([{$unwind:"$incidents"},{$group:{_id:"$incidents.type",nombre_incidents:{$sum:1}}},{$sort:{nombre_incidents:-1}},{$limit:3}])
 
-print("=== 3.1 g – note moyenne des avis par quartier ===");
-// TODO
+// creation d'un index usager : 
+db.trajets.createIndex({usager_id:1})
+// f. pour chaque formule d'abonnement : nombre d'usagers, âge moyen et nombre moyen de trajets par usager. Attention à la performance : un $lookup des usagers vers les 200 000 trajets, sans index, peut durer de longues minutes. Réfléchissez au sens de la jointure (ou à un index) ;
+db.usagers.aggregate([{$lookup:{from:"trajets",localField:"_id",foreignField:"usager_id",as:"trajets_usager"}},{$group:{_id:"$abonnement.formule",nombre_usagers:{$sum:1},age_moyen:{$avg:"$age"},nombre_moyen_trajets:{$avg:{$size:"$trajets_usager"}}}}])
 
-print("=== 3.1 h – trajets dont la station d'arrivée n'existe pas ===");
-// TODO
+// g. la note moyenne des avis par quartier ;
+db.avis.aggregate([{$lookup:{from:"stations",localField:"station_id",foreignField:"_id",as:"station"}},{$unwind:"$station"},{$group:{_id:"$station.quartier",note_moyenne:{$avg:"$note"}}},{$sort:{note_moyenne:-1}}])
 
-print("=== 3.1 i – statistiques par station -> collection stats_stations ===");
-// TODO
+// h. les trajets dont la station d'arrivée n'existe pas dans stations ;
+db.trajets.aggregate([{$lookup:{from:"stations",localField:"arrivee.station_id",foreignField:"_id",as:"station"}},{$match:{station:{$size:0}}}])
 
-// ===== 3.2 Géospatial =====
-print("=== 3.2 – index sur stations.position ===");
-// TODO
+// i. des statistiques par station (départs, arrivées, durée moyenne), enregistrées dans une collection stats_stations.
+db.trajets.aggregate([{$group:{_id:"$depart.station_id",departs:{$sum:1},duree_moyenne:{$avg:"$duree_min"}}},{$unionWith:{coll:"trajets",pipeline:[{$group:{_id:"$arrivee.station_id",arrivees:{$sum:1}}}]}},{$group:{_id:"$_id",departs:{$sum:"$departs"},arrivees:{$sum:"$arrivees"},duree_moyenne:{$max:"$duree_moyenne"}}},{$lookup:{from:"stations",localField:"_id",foreignField:"_id",as:"station"}},{$unwind:"$station"},{$project:{departs:1,arrivees:1,duree_moyenne:1}},{$out:"stats_stations"}])
+// exemple de statistiques 
+db.stats_stations.find().sort({departs:-1}).limit(5)
 
-print("=== 3.2 a – toutes les stations sont-elles à Lyon ? ===");
-// TODO (correction à reporter dans nettoyage.js)
 
-print("=== 3.2 b – 5 stations les plus proches de Bellecour (4.8320, 45.7578) ===");
-// TODO
+%%javascript
+// 3.2 - Géospatial
+db.stations.createIndex({position: "2dsphere"});
 
-print("=== 3.2 c – stations à moins d'1 km de Part-Dieu (4.8590, 45.7605) ===");
-// TODO
+// a - vérification des stations à Lyon 
+db.stations.updateOne({_id:"ST117"},{$set:{"position.coordinates":[4.80264,45.77405]}});
+// correction
+db.stations.updateOne({_id:"ST117"},{$set:{"position.coordinates":[4.80264,45.77405]}});
 
-// ===== 3.3 Texte =====
-print("=== 3.3 – index texte français sur avis.commentaire ===");
-// TODO
+// b - 5 stations les plus proches de Bellecour
+db.stations.aggregate([{$geoNear:{near:{type:"Point",coordinates:[4.8320,45.7578]},distanceField:"distance",spherical:true}},{$limit:5},{$project:{_id:0,nom:1,distance:1}}])
 
-print("=== 3.3 – avis qui parlent de batterie ===");
-// TODO
+// c - nombre de stations à moins de 1 km de Part-Dieu
+db.stations.aggregate([{$geoNear:{near:{type:"Point",coordinates:[4.8590,45.7605]},distanceField:"distance",maxDistance:1000,spherical:true}},{$match:{distance:{$lt:1000}}},{$count:"nombre_stations"}])
 
-print("=== 3.3 – avis qui parlent de station mais pas d'application ===");
-// TODO
+  
+%%javascript
+// 3.3 Texte
+// Création de l'index
+db.avis.createIndex({commentaire:"text"},{default_language:"french"})
+
+// Rechercher les avis qui parlent de batterie
+db.avis.find({$text:{$search:"batterie"}})
+
+// Rechercher les avis qui parlent de station mais pas d'application
+db.avis.find({$text:{$search:"station -application"}})
