@@ -10,7 +10,6 @@ db = db.getSiblingDB("velocite");
 // Pour chacune : explain("executionStats") avant, création de l'index, explain après.
 // Relever : stage, totalKeysExamined, totalDocsExamined, nReturned, executionTimeMillis.
 print("=== 4.2 requête 2-g ===");
-// TODO
 db.usagers.find(
   { age: {$lt: 25}, "abonnement.formule": "annuel"}, 
   {_id: 1, nom: 1, prenom: 1, age: 1, "abonnement.formule": 1}
@@ -24,7 +23,6 @@ db.usagers.find(
 ).explain("executionStats");
 
 print("=== 4.2 requête 2-b ===");
-// TODO
 db.avis.find(
   { note:1}, 
   {_id:1, note: 1, commentaire: 1, date: 1}
@@ -40,7 +38,6 @@ db.avis.find(
 
 
 print("=== 4.2 requête 2-h ===");
-// TODO
 db.trajets.aggregate([
   {$unwind:"$incidents"},
   {$group:{_id:"$incidents.type",nombre_incidents:{$sum:1}}},
@@ -56,7 +53,6 @@ db.trajets.aggregate([
 ]).explain("executionStats");
 
 print("=== 4.2 requête 3-e ===");
-// TODO
 db.trajets.aggregate([
   {$unwind:"$incidents"},
   {$group:{_id:"$incidents.type",nombre_incidents:{$sum:1}}},
@@ -120,4 +116,4 @@ db.usagers.createIndex({ "badges": 1 });
 
 // ===== 4.5 Coût =====
 print("=== 4.5 – taille des index de trajets ===");
-// TODO
+db.trajets.totalIndexSize();
