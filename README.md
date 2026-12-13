@@ -211,10 +211,10 @@ http://localhost:8501
 
 | Membre | Parties |
 |---|---|
-| Sara | P1, P2, R1, rapport et bonus Streamlit |
-| Philippe | P3 et R3 |
-| Mihary | P4 et P6 |
-| Eléonore | P5, R2, R4 et GitHub |
+| Philippe | P3 et R3, rapport|
+| Mihary | P4 et P6,rapport |
+| Eléonore | P5, R2, R4, rapport |
+| Sara | P1, P2, R1, rapport et bonus  |
 
 ## Organisation GitHub
 
