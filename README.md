@@ -1,45 +1,225 @@
-# Projet VéloCité – DATA-IA-EXE705 (Télécom Paris 2026-2027)
+# Projet VéloCité – DATA-IA-EXE705
+Télécom Paris 2026-2027
 
-Groupe : Sara, Philippe, Mihary, Eleonore.
+## Groupe
+
+- Sara Felgines
+- Philippe Marzin
+- Mihary Ramanana-rahary
+- Eléonore Tran
+
+## Présentation du projet
+
+Conception, exploitation et administration d'une base MongoDB
+pour un réseau fictif de vélos en libre-service à Lyon.
+
+## Architecture du projet
+
+```text
+projet_nosql/
+├── originaux/
+│   └── generer_velocite_original.js
+│
+├── scripts/
+│   ├── generer_velocite.js
+│   ├── partie1.js
+│   ├── partie2_1.js
+│   ├── partie2_2.js
+│   ├── nettoyage.js
+│   ├── partie2_4.js
+│   ├── partie3.js
+│   ├── partie4.js
+│   ├── partie5.js
+│   ├── partie6.js
+│   └── partie7.js
+│
+├── machine_learning/
+│   ├── ml_trajets.csv
+│   └── ml_velocite.ipynb
+│
+├── rapport/
+│   └── rapport_final.pdf
+│
+├── resultats/
+│   └── captures/
+│
+├── sauvegardes/
+│   ├── velocite_brute.gz
+│   └── velocite_propre.gz
+│
+├── bonus/
+│   ├── app.py
+│   ├── database.py
+│   ├── utils.py
+│   ├── requirements.txt
+│   ├── .streamlit/
+│   │   └── config.toml
+│   └── views/
+│       ├── accueil.py
+│       ├── stations.py
+│       ├── trajets.py
+│       └── avis.py
+│
+├── sujet_projet.pdf
+└── README.md
+```
+
+Les sauvegardes et le fichier CSV sont disponibles localement
+ou peuvent être régénérés. Ils ne sont pas déposés sur GitHub.
 
 ## Prérequis
 
-- MongoDB 5.0 ou plus récent (vérifier : `mongosh --eval "db.version()"`)
-- mongosh dans le PATH, MongoDB Compass
-- Python 3 avec pymongo, pandas, scikit-learn, matplotlib (partie 6)
+- MongoDB 8.0
+- MongoDB Shell (mongosh)
+- MongoDB Compass
+- MongoDB Database Tools
+- Python 3
+- Jupyter Notebook
 
-## Rejouer le projet, dans l'ordre
+Pour la partie Machine Learning :
 
-Toutes les commandes se lancent dans un terminal ouvert dans ce dossier, pas dans mongosh.
-
-```
-mongosh --file generer_velocite.js   # 1. génère la base (fichier fourni, ne pas modifier)
-mongosh --file nettoyage.js          # 2. corrige les défauts de qualité
-mongosh --file partie1.js            # 3. puis les parties dans l'ordre
-mongosh --file partie2.js
-mongosh --file partie3.js
-mongosh --file partie4.js
-mongosh --file partie5.js            # contient aussi des commandes shell en commentaire
-mongosh --file partie6.js            # crée ml_trajets ; export CSV en commentaire
-jupyter notebook ml_velocite.ipynb   # 6.2
-mongosh --file partie7.js            # R2 et R4 demandent le replica set de la partie 5
+```bash
+python -m pip install pandas scikit-learn matplotlib jupyter
 ```
 
-## Qui fait quoi
+## Exécution du projet
 
-| Fichier | Responsable |
-| --- | --- |
-| nettoyage.js, partie1.js, partie2.js | Sara |
-| partie3.js | Philippe |
-| partie4.js, partie6.js, ml_velocite.ipynb | Mihary |
-| partie5.js, dépôt Git | Eleonore |
-| partie7.js | R1 Sara, R2 et R4 Eleonore, R3 Philippe |
+Les commandes sont à lancer depuis la racine du projet,
+dans un terminal.
 
-## Règles de l'équipe
+### Partie 1 – Génération et exploration
 
-- On travaille tous sur `main`. Chacun ne modifie que ses fichiers ; dans `partie7.js`, chacun reste dans son bloc.
-- `pull` avant de commencer, `commit` + `push` dès qu'une question marche.
-- Message de commit : numéro de la question, ex. `3.1 b top 5 stations`.
-- Un commentaire par question avec son numéro du sujet, pour retrouver les requêtes dans le rapport.
-- Pas de données dans Git (dump, CSV) : elles se régénèrent. Le dump de la base nettoyée se partage par Drive.
-- Les captures vont dans `captures/partieN/`.
+Attention : le générateur supprime la base velocite existante.
+
+```bash
+mongosh --file scripts/generer_velocite.js
+mongosh --file scripts/partie1.js
+```
+
+### Partie 2 – CRUD et qualité des données
+
+Sauvegarde de la base brute :
+
+```bash
+mongodump --db=velocite --gzip --archive=sauvegardes/velocite_brute.gz
+```
+
+Restauration dans une base séparée :
+
+```bash
+mongorestore --gzip --archive=sauvegardes/velocite_brute.gz --nsFrom="velocite.*" --nsTo="velocite_brute.*"
+```
+
+Recherche et audit avant nettoyage :
+
+```bash
+mongosh --file scripts/partie2_1.js
+mongosh --file scripts/partie2_2.js
+```
+
+Nettoyage :
+
+```bash
+mongosh --file scripts/nettoyage.js
+```
+
+Sauvegarde de la base nettoyée :
+
+```bash
+mongodump --db=velocite --gzip --archive=sauvegardes/velocite_propre.gz
+```
+
+Mises à jour métier :
+
+```bash
+mongosh --file scripts/partie2_4.js
+```
+
+Attention : le crédit de 5 euros ne doit être exécuté
+qu'une seule fois sur la même base.
+
+### Partie 3 – Agrégation et géospatial
+
+```bash
+mongosh --file scripts/partie3.js
+```
+
+### Partie 4 – Modélisation et indexation
+
+```bash
+mongosh --file scripts/partie4.js
+```
+
+Les mesures de performance nécessitent de contrôler les index
+existants avant chaque comparaison.
+
+### Partie 5 – Administration et réplication
+
+Suivre les commandes et les étapes décrites dans
+scripts/partie5.js.
+
+Cette partie nécessite une configuration spécifique
+du replica set et des comptes utilisateurs.
+
+### Partie 6 – Machine Learning
+
+```bash
+mongosh --file scripts/partie6.js
+```
+
+Exporter la collection ml_trajets en CSV en suivant
+la commande indiquée dans le script.
+
+Placer le fichier ml_trajets.csv dans machine_learning.
+
+```bash
+cd machine_learning
+jupyter notebook ml_velocite.ipynb
+```
+
+### Partie 7 – Recherche personnelle
+
+Suivre les différentes sections de scripts/partie7.js.
+
+Les questions R2 et R4 nécessitent le replica set
+configuré dans la partie 5.
+
+## Bonus – Interface Streamlit
+
+L'application permet de visualiser les données de VéloCité :
+
+- Vue d'ensemble et indicateurs clés
+- Carte et recherche des stations
+- Analyse des trajets
+- Analyse des avis et incidents
+
+MongoDB doit être démarré et la base velocite disponible.
+
+Depuis la racine du projet :
+
+```bash
+cd bonus
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+L'application est accessible sur :
+
+http://localhost:8501
+
+## Répartition du travail
+
+| Membre | Parties |
+|---|---|
+| Sara | P1, P2, R1, rapport et bonus Streamlit |
+| Philippe | P3 et R3 |
+| Mihary | P4 et P6 |
+| Eléonore | P5, R2, R4 et GitHub |
+
+## Organisation GitHub
+
+- Travail sur la branche main.
+- Un commentaire par question dans les scripts.
+- Chaque membre est responsable de ses parties.
+- Les sauvegardes et données CSV sont conservées hors GitHub.
+- Les environnements virtuels Python ne sont pas déposés.
