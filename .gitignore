@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+.venv_new/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.gz
+machine_learning/ml_trajets.csv
+bonus/app_old.py
+bonus/test.py
+.env
+.streamlit/secrets.toml
