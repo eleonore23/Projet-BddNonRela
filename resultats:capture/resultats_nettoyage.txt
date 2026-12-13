@@ -1,0 +1,613 @@
+
+2.1.a - Stations de Confluence
+[
+  {
+    nom: 'Confluence - Lycée',
+    capacite: 40
+  },
+  {
+    nom: 'Confluence - Parc',
+    capacite: 30
+  },
+  {
+    nom: 'Confluence - Théâtre',
+    capacite: 30
+  },
+  {
+    nom: 'Confluence - Hôpital',
+    capacite: 30
+  },
+  {
+    nom: 'Confluence - Mairie',
+    capacite: 25
+  },
+  {
+    nom: 'Confluence - Pont',
+    capacite: 25
+  },
+  {
+    nom: 'Confluence - Gare',
+    capacite: 20
+  },
+  {
+    nom: 'Confluence - Musée',
+    capacite: 20
+  },
+  {
+    nom: 'Confluence - Marché',
+    capacite: 15
+  },
+  {
+    nom: 'Confluence - Université',
+    capacite: 15
+  },
+  {
+    nom: 'Confluence - Piscine',
+    capacite: 15
+  },
+  {
+    nom: 'Confluence - Église',
+    capacite: 10
+  }
+]
+
+2.1.b - Jeunes abonnes annuels
+[
+  {
+    _id: 'U00036',
+    prenom: 'Camille',
+    nom: 'Haddad',
+    age: 20,
+    abonnement: {
+      formule: 'annuel'
+    }
+  },
+  {
+    _id: 'U00049',
+    prenom: 'Noah',
+    nom: 'Faure',
+    age: 16,
+    abonnement: {
+      formule: 'annuel'
+    }
+  },
+  {
+    _id: 'U00062',
+    prenom: 'Léa',
+    nom: 'Nguyen',
+    age: 17,
+    abonnement: {
+      formule: 'annuel'
+    }
+  },
+  {
+    _id: 'U00068',
+    prenom: 'Élise',
+    nom: 'Faure',
+    age: 19,
+    abonnement: {
+      formule: 'annuel'
+    }
+  },
+  {
+    _id: 'U00076',
+    prenom: 'Camille',
+    nom: 'Morel',
+    age: 18,
+    abonnement: {
+      formule: 'annuel'
+    }
+  }
+]
+
+2.1.c - Trajets electriques sous la pluie
+[
+  {
+    velo: {
+      type: 'electrique'
+    },
+    duree_min: 34,
+    meteo: 'pluie'
+  },
+  {
+    velo: {
+      type: 'electrique'
+    },
+    duree_min: 33,
+    meteo: 'pluie'
+  },
+  {
+    velo: {
+      type: 'electrique'
+    },
+    duree_min: 32,
+    meteo: 'pluie'
+  },
+  {
+    velo: {
+      type: 'electrique'
+    },
+    duree_min: 32,
+    meteo: 'pluie'
+  },
+  {
+    velo: {
+      type: 'electrique'
+    },
+    duree_min: 32,
+    meteo: 'pluie'
+  }
+]
+
+2.1.d - Badges
+[
+  {
+    _id: 'U00013',
+    prenom: 'Emma',
+    nom: 'Roux',
+    badges: [
+      'lève-tôt',
+      'noctambule',
+      'écolo'
+    ]
+  },
+  {
+    _id: 'U00027',
+    prenom: 'Léa',
+    nom: 'Rousseau',
+    badges: [
+      'lève-tôt',
+      'écolo',
+      'explorateur'
+    ]
+  },
+  {
+    _id: 'U00030',
+    prenom: 'Noah',
+    nom: 'Lefèvre',
+    badges: [
+      'lève-tôt',
+      'écolo',
+      'explorateur'
+    ]
+  },
+  {
+    _id: 'U00050',
+    prenom: 'Camille',
+    nom: 'Rousseau',
+    badges: [
+      'lève-tôt',
+      '100_trajets',
+      'écolo'
+    ]
+  },
+  {
+    _id: 'U00063',
+    prenom: 'Élise',
+    nom: 'Bernard',
+    badges: [
+      'lève-tôt',
+      'écolo'
+    ]
+  }
+]
+
+2.1.e - Borne electrique sans abri
+[
+  {
+    nom: "Presqu'île - Pont",
+    services: [
+      'borne_electrique',
+      'atelier_reparation'
+    ]
+  },
+  {
+    nom: 'Part-Dieu - Lycée',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Croix-Rousse - Lycée',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Croix-Rousse - Musée',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Croix-Rousse - Hôpital',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Croix-Rousse - Université',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Vieux Lyon - Mairie',
+    services: [
+      'borne_electrique',
+      'atelier_reparation',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Vieux Lyon - Musée',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Confluence - Gare',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Confluence - Musée',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Confluence - Théâtre',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Guillotière - Marché',
+    services: [
+      'borne_electrique',
+      'atelier_reparation'
+    ]
+  },
+  {
+    nom: 'Guillotière - Musée',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Brotteaux - Église',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Brotteaux - Université',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Gerland - Mairie',
+    services: [
+      'borne_electrique',
+      'atelier_reparation'
+    ]
+  },
+  {
+    nom: 'Gerland - Théâtre',
+    services: [
+      'borne_electrique',
+      'atelier_reparation'
+    ]
+  },
+  {
+    nom: 'Gerland - Université',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Monplaisir - Marché',
+    services: [
+      'borne_electrique',
+      'atelier_reparation',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Monplaisir - Théâtre',
+    services: [
+      'borne_electrique'
+    ]
+  },
+  {
+    nom: 'Vaise - Gare',
+    services: [
+      'borne_electrique',
+      'totem_info'
+    ]
+  },
+  {
+    nom: 'Vaise - Marché',
+    services: [
+      'borne_electrique',
+      'atelier_reparation'
+    ]
+  },
+  {
+    nom: 'Vaise - Théâtre',
+    services: [
+      'borne_electrique'
+    ]
+  }
+]
+
+2.1.f - Incidents de freins
+[
+  {
+    _id: ObjectId('6b1a819ca6ed97ae3593f8e7'),
+    velo: {
+      id: 'V1194'
+    },
+    incidents: [
+      {
+        type: 'freins',
+        signale_a: ISODate('2025-09-21T17:19:29.000Z')
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b1a819ca6ed97ae3593f91c'),
+    velo: {
+      id: 'V1362'
+    },
+    incidents: [
+      {
+        type: 'freins',
+        signale_a: ISODate('2025-01-23T12:22:00.000Z')
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b1a819ca6ed97ae3593f965'),
+    velo: {
+      id: 'V1448'
+    },
+    incidents: [
+      {
+        type: 'freins',
+        signale_a: ISODate('2025-11-16T08:21:24.000Z')
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b1a819ca6ed97ae3593f9ab'),
+    velo: {
+      id: 'V1319'
+    },
+    incidents: [
+      {
+        type: 'freins',
+        signale_a: ISODate('2025-06-13T17:03:04.000Z')
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b1a819ca6ed97ae3593f9b7'),
+    velo: {
+      id: 'V0323'
+    },
+    incidents: [
+      {
+        type: 'freins',
+        signale_a: ISODate('2025-11-16T16:20:28.000Z')
+      }
+    ]
+  }
+]
+
+2.1.g - Plus longs trajets de janvier
+[
+  {
+    _id: ObjectId('6b1a81a2a6ed97ae35959068'),
+    depart: {
+      date: ISODate('2025-01-07T14:29:57.000Z')
+    },
+    distance_km: 9.43
+  },
+  {
+    _id: ObjectId('6b1a819ea6ed97ae35948252'),
+    depart: {
+      date: ISODate('2025-01-28T19:51:44.000Z')
+    },
+    distance_km: 9.35
+  },
+  {
+    _id: ObjectId('6b1a819fa6ed97ae3594bd73'),
+    depart: {
+      date: ISODate('2025-01-20T17:56:13.000Z')
+    },
+    distance_km: 9.35
+  },
+  {
+    _id: ObjectId('6b1a81a2a6ed97ae35959d83'),
+    depart: {
+      date: ISODate('2025-01-12T07:42:17.000Z')
+    },
+    distance_km: 9.35
+  },
+  {
+    _id: ObjectId('6b1a81a4a6ed97ae35960f89'),
+    depart: {
+      date: ISODate('2025-01-07T03:38:16.000Z')
+    },
+    distance_km: 9.35
+  },
+  {
+    _id: ObjectId('6b1a81a9a6ed97ae3596f661'),
+    depart: {
+      date: ISODate('2025-01-25T19:20:49.000Z')
+    },
+    distance_km: 9.28
+  },
+  {
+    _id: ObjectId('6b1a81a3a6ed97ae3595a1a5'),
+    depart: {
+      date: ISODate('2025-01-04T20:51:26.000Z')
+    },
+    distance_km: 9.1
+  },
+  {
+    _id: ObjectId('6b1a81a6a6ed97ae3596664d'),
+    depart: {
+      date: ISODate('2025-01-31T08:59:30.000Z')
+    },
+    distance_km: 9.1
+  },
+  {
+    _id: ObjectId('6b1a81a6a6ed97ae35965a1d'),
+    depart: {
+      date: ISODate('2025-01-18T13:58:25.000Z')
+    },
+    distance_km: 9.09
+  },
+  {
+    _id: ObjectId('6b1a81a7a6ed97ae3596c913'),
+    depart: {
+      date: ISODate('2025-01-15T18:55:12.000Z')
+    },
+    distance_km: 9.05
+  }
+]
+
+2.1.h - Troisieme page des avis
+[
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970cc8'),
+    note: 1,
+    commentaire: 'Selle cassée.',
+    date: ISODate('2025-11-16T08:19:48.894Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970cca'),
+    note: 1,
+    commentaire: 'Batterie vide au départ.',
+    date: ISODate('2025-11-16T07:02:33.269Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970815'),
+    note: 1,
+    commentaire: 'Selle cassée.',
+    date: ISODate('2025-11-16T05:03:00.281Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae359706fb'),
+    note: 1,
+    commentaire: 'Selle cassée.',
+    date: ISODate('2025-11-15T20:54:33.556Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970b00'),
+    note: 1,
+    commentaire: 'Station souvent vide le matin.',
+    date: ISODate('2025-11-15T05:45:15.949Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35971168'),
+    note: 1,
+    commentaire: 'Borne en panne.',
+    date: ISODate('2025-11-13T23:15:17.120Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970f0d'),
+    note: 1,
+    commentaire: 'Batterie vide au départ.',
+    date: ISODate('2025-11-11T18:09:00.678Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970a22'),
+    note: 1,
+    commentaire: 'Borne en panne.',
+    date: ISODate('2025-11-08T18:31:26.388Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970c4e'),
+    note: 1,
+    commentaire: 'Selle cassée.',
+    date: ISODate('2025-11-07T12:47:00.048Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970c87'),
+    note: 1,
+    commentaire: 'Freins à revoir.',
+    date: ISODate('2025-11-07T00:07:47.559Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae3597099e'),
+    note: 1,
+    commentaire: 'Batterie vide au départ.',
+    date: ISODate('2025-11-06T23:08:09.738Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35971133'),
+    note: 1,
+    commentaire: 'Selle cassée.',
+    date: ISODate('2025-11-06T08:57:55.748Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae3597110e'),
+    note: 1,
+    commentaire: 'Station pleine, impossible de déposer le vélo.',
+    date: ISODate('2025-11-04T17:22:17.387Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae3597092d'),
+    note: 1,
+    commentaire: 'Batterie vide au départ.',
+    date: ISODate('2025-11-03T12:14:24.152Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970cc9'),
+    note: 1,
+    commentaire: 'Station pleine, impossible de déposer le vélo.',
+    date: ISODate('2025-11-03T11:47:54.570Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970c29'),
+    note: 1,
+    commentaire: 'Freins à revoir.',
+    date: ISODate('2025-11-02T17:25:42.433Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae3597070d'),
+    note: 1,
+    commentaire: 'Station pleine, impossible de déposer le vélo.',
+    date: ISODate('2025-10-31T04:50:32.385Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970bf5'),
+    note: 1,
+    commentaire: 'Station souvent vide le matin.',
+    date: ISODate('2025-10-30T14:04:52.986Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae359708d2'),
+    note: 1,
+    commentaire: 'Station souvent vide le matin.',
+    date: ISODate('2025-10-29T06:14:31.853Z')
+  },
+  {
+    _id: ObjectId('6b1a81aaa6ed97ae35970662'),
+    note: 1,
+    commentaire: 'Station souvent vide le matin.',
+    date: ISODate('2025-10-27T18:37:52.151Z')
+  }
+]

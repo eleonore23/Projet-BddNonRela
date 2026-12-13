@@ -1,0 +1,53 @@
+Capacites en String : 2
+Ages en String : 25
+Ages manquants : 165
+[
+  ' Lyon ',
+  'Bron',
+  'Caluire-et-Cuire',
+  'LYON',
+  'Lyon',
+  'Villeurbanne',
+  'Vénissieux',
+  'lyon'
+]
+Villes non uniformisees : 104
+Durees negatives : 414
+Distances nulles ou negatives : 196
+Emails dupliques :
+[
+  {
+    _id: null,
+    emails_dupliques: 25,
+    documents_concernes: 50,
+    doublons_excedentaires: 25
+  }
+]
+Stations d'arrivee inexistantes :
+[
+  {
+    nombre: 96
+  }
+]
+Coordonnees incorrectes : 1
+[
+  {
+    _id: 'ST117',
+    nom: 'Vaise - Théâtre',
+    position: {
+      type: 'Point',
+      coordinates: [
+        45.77405,
+        4.80264
+      ]
+    }
+  }
+]
+Durees incompatibles avec les dates : 414
+Durees negatives et incompatibles : 414
+Notes invalides : 0
+Prix negatifs : 0
+Capacites non positives : 0
+Ages negatifs : 0
+Emails invalides : 0
+Arrivees avant le depart : 0
