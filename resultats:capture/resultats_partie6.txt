@@ -1,0 +1,15 @@
+=== 6.1 – construction de ml_trajets ===
+Nombre de documents : 199708
+{
+  _id: ObjectId('6b203f02aa4e55c59e9afe2e'),
+  duree_min: 3,
+  distance_km: 0.44,
+  meteo: 'vent',
+  heure: 12,
+  jour_semaine: 6,
+  mois: 9,
+  type_velo: 'electrique',
+  formule: 'mensuel',
+  age: 49,
+  quartier_depart: 'Part-Dieu'
+}

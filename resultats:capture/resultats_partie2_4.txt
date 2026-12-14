@@ -1,0 +1,30 @@
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1784,
+  modifiedCount: 1784,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1724,
+  modifiedCount: 1724,
+  upsertedCount: 0
+}
+Upsert - Execution 1
+{
+  acknowledged: true,
+  insertedId: 'ST121',
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+Upsert - Execution 2
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}

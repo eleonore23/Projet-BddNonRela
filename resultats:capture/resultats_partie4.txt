@@ -1,0 +1,2012 @@
+
+=== 4.2 requête 2-b ===
+Avant index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.usagers',
+    parsedQuery: {
+      '$and': [
+        {
+          'abonnement.formule': {
+            '$eq': 'annuel'
+          }
+        },
+        {
+          age: {
+            '$lt': 25
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '2D751C3E',
+    planCacheShapeHash: '2D751C3E',
+    planCacheKey: 'C1720975',
+    optimizationTimeMillis: 5,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      transformBy: {
+        _id: 1,
+        nom: 1,
+        prenom: 1,
+        age: 1,
+        'abonnement.formule': 1
+      },
+      inputStage: {
+        stage: 'FETCH',
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: {
+            'abonnement.formule': 1,
+            age: 1
+          },
+          indexName: 'abonnement.formule_1_age_1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'abonnement.formule': [],
+            age: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'abonnement.formule': [
+              '["annuel", "annuel"]'
+            ],
+            age: [
+              '[-inf.0, 25)'
+            ]
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 248,
+    executionTimeMillis: 7,
+    totalKeysExamined: 248,
+    totalDocsExamined: 248,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      nReturned: 248,
+      executionTimeMillisEstimate: 7,
+      works: 249,
+      advanced: 248,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      transformBy: {
+        _id: 1,
+        nom: 1,
+        prenom: 1,
+        age: 1,
+        'abonnement.formule': 1
+      },
+      inputStage: {
+        stage: 'FETCH',
+        nReturned: 248,
+        executionTimeMillisEstimate: 7,
+        works: 249,
+        advanced: 248,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        docsExamined: 248,
+        alreadyHasObj: 0,
+        inputStage: {
+          stage: 'IXSCAN',
+          nReturned: 248,
+          executionTimeMillisEstimate: 0,
+          works: 249,
+          advanced: 248,
+          needTime: 0,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 1,
+          keyPattern: {
+            'abonnement.formule': 1,
+            age: 1
+          },
+          indexName: 'abonnement.formule_1_age_1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'abonnement.formule': [],
+            age: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'abonnement.formule': [
+              '["annuel", "annuel"]'
+            ],
+            age: [
+              '[-inf.0, 25)'
+            ]
+          },
+          keysExamined: 248,
+          seeks: 1,
+          dupsTested: 0,
+          dupsDropped: 0
+        }
+      }
+    }
+  },
+  queryShapeHash: 'D40A0CED00FCFE504C67FEE810EF01FB7F50C5A2BCB4DEA1C0140FAF80FCA934',
+  command: {
+    find: 'usagers',
+    filter: {
+      age: {
+        '$lt': 25
+      },
+      'abonnement.formule': 'annuel'
+    },
+    projection: {
+      _id: 1,
+      nom: 1,
+      prenom: 1,
+      age: 1,
+      'abonnement.formule': 1
+    },
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+Après index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.usagers',
+    parsedQuery: {
+      '$and': [
+        {
+          'abonnement.formule': {
+            '$eq': 'annuel'
+          }
+        },
+        {
+          age: {
+            '$lt': 25
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '2D751C3E',
+    planCacheShapeHash: '2D751C3E',
+    planCacheKey: 'C1720975',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      transformBy: {
+        _id: 1,
+        nom: 1,
+        prenom: 1,
+        age: 1,
+        'abonnement.formule': 1
+      },
+      inputStage: {
+        stage: 'FETCH',
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: {
+            'abonnement.formule': 1,
+            age: 1
+          },
+          indexName: 'abonnement.formule_1_age_1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'abonnement.formule': [],
+            age: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'abonnement.formule': [
+              '["annuel", "annuel"]'
+            ],
+            age: [
+              '[-inf.0, 25)'
+            ]
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 248,
+    executionTimeMillis: 0,
+    totalKeysExamined: 248,
+    totalDocsExamined: 248,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_DEFAULT',
+      nReturned: 248,
+      executionTimeMillisEstimate: 0,
+      works: 249,
+      advanced: 248,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      transformBy: {
+        _id: 1,
+        nom: 1,
+        prenom: 1,
+        age: 1,
+        'abonnement.formule': 1
+      },
+      inputStage: {
+        stage: 'FETCH',
+        nReturned: 248,
+        executionTimeMillisEstimate: 0,
+        works: 249,
+        advanced: 248,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        docsExamined: 248,
+        alreadyHasObj: 0,
+        inputStage: {
+          stage: 'IXSCAN',
+          nReturned: 248,
+          executionTimeMillisEstimate: 0,
+          works: 249,
+          advanced: 248,
+          needTime: 0,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 1,
+          keyPattern: {
+            'abonnement.formule': 1,
+            age: 1
+          },
+          indexName: 'abonnement.formule_1_age_1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'abonnement.formule': [],
+            age: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'abonnement.formule': [
+              '["annuel", "annuel"]'
+            ],
+            age: [
+              '[-inf.0, 25)'
+            ]
+          },
+          keysExamined: 248,
+          seeks: 1,
+          dupsTested: 0,
+          dupsDropped: 0
+        }
+      }
+    }
+  },
+  queryShapeHash: 'D40A0CED00FCFE504C67FEE810EF01FB7F50C5A2BCB4DEA1C0140FAF80FCA934',
+  command: {
+    find: 'usagers',
+    filter: {
+      age: {
+        '$lt': 25
+      },
+      'abonnement.formule': 'annuel'
+    },
+    projection: {
+      _id: 1,
+      nom: 1,
+      prenom: 1,
+      age: 1,
+      'abonnement.formule': 1
+    },
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+
+=== 4.2 requête 2-h ===
+Avant index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.avis',
+    parsedQuery: {
+      note: {
+        '$eq': 1
+      }
+    },
+    indexFilterSet: false,
+    queryHash: 'E67F7581',
+    planCacheShapeHash: 'E67F7581',
+    planCacheKey: '1CCF2BEE',
+    optimizationTimeMillis: 1,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      transformBy: {
+        _id: 1,
+        note: 1,
+        commentaire: 1,
+        date: 1
+      },
+      inputStage: {
+        stage: 'SKIP',
+        skipAmount: 40,
+        inputStage: {
+          stage: 'SORT',
+          sortPattern: {
+            date: -1,
+            _id: 1
+          },
+          memLimit: 104857600,
+          limitAmount: 60,
+          type: 'simple',
+          inputStage: {
+            stage: 'FETCH',
+            inputStage: {
+              stage: 'IXSCAN',
+              keyPattern: {
+                note: 1,
+                date: -1
+              },
+              indexName: 'note_1_date_-1',
+              isMultiKey: false,
+              multiKeyPaths: {
+                note: [],
+                date: []
+              },
+              isUnique: false,
+              isSparse: false,
+              isPartial: false,
+              indexVersion: 2,
+              direction: 'forward',
+              indexBounds: {
+                note: [
+                  '[1, 1]'
+                ],
+                date: [
+                  '[MaxKey, MinKey]'
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 20,
+    executionTimeMillis: 2,
+    totalKeysExamined: 314,
+    totalDocsExamined: 314,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      nReturned: 20,
+      executionTimeMillisEstimate: 0,
+      works: 376,
+      advanced: 20,
+      needTime: 355,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      transformBy: {
+        _id: 1,
+        note: 1,
+        commentaire: 1,
+        date: 1
+      },
+      inputStage: {
+        stage: 'SKIP',
+        nReturned: 20,
+        executionTimeMillisEstimate: 0,
+        works: 376,
+        advanced: 20,
+        needTime: 355,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        skipAmount: 40,
+        inputStage: {
+          stage: 'SORT',
+          nReturned: 60,
+          executionTimeMillisEstimate: 0,
+          works: 376,
+          advanced: 60,
+          needTime: 315,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 1,
+          sortPattern: {
+            date: -1,
+            _id: 1
+          },
+          memLimit: 104857600,
+          limitAmount: 60,
+          type: 'simple',
+          totalDataSizeSorted: 14230,
+          usedDisk: false,
+          spills: 0,
+          spilledDataStorageSize: 0,
+          inputStage: {
+            stage: 'FETCH',
+            nReturned: 314,
+            executionTimeMillisEstimate: 0,
+            works: 315,
+            advanced: 314,
+            needTime: 0,
+            needYield: 0,
+            saveState: 0,
+            restoreState: 0,
+            isEOF: 1,
+            docsExamined: 314,
+            alreadyHasObj: 0,
+            inputStage: {
+              stage: 'IXSCAN',
+              nReturned: 314,
+              executionTimeMillisEstimate: 0,
+              works: 315,
+              advanced: 314,
+              needTime: 0,
+              needYield: 0,
+              saveState: 0,
+              restoreState: 0,
+              isEOF: 1,
+              keyPattern: {
+                note: 1,
+                date: -1
+              },
+              indexName: 'note_1_date_-1',
+              isMultiKey: false,
+              multiKeyPaths: {
+                note: [],
+                date: []
+              },
+              isUnique: false,
+              isSparse: false,
+              isPartial: false,
+              indexVersion: 2,
+              direction: 'forward',
+              indexBounds: {
+                note: [
+                  '[1, 1]'
+                ],
+                date: [
+                  '[MaxKey, MinKey]'
+                ]
+              },
+              keysExamined: 314,
+              seeks: 1,
+              dupsTested: 0,
+              dupsDropped: 0
+            }
+          }
+        }
+      }
+    }
+  },
+  queryShapeHash: '0CB45A9C5F0E2A6F7D901E437B9E51C50CFDF5F04C27CA2E698C143EF1A43478',
+  command: {
+    find: 'avis',
+    filter: {
+      note: 1
+    },
+    sort: {
+      date: -1,
+      _id: 1
+    },
+    projection: {
+      _id: 1,
+      note: 1,
+      commentaire: 1,
+      date: 1
+    },
+    skip: 40,
+    limit: 20,
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+Après index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.avis',
+    parsedQuery: {
+      note: {
+        '$eq': 1
+      }
+    },
+    indexFilterSet: false,
+    queryHash: 'E67F7581',
+    planCacheShapeHash: 'E67F7581',
+    planCacheKey: '1CCF2BEE',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      transformBy: {
+        _id: 1,
+        note: 1,
+        commentaire: 1,
+        date: 1
+      },
+      inputStage: {
+        stage: 'SKIP',
+        skipAmount: 40,
+        inputStage: {
+          stage: 'SORT',
+          sortPattern: {
+            date: -1,
+            _id: 1
+          },
+          memLimit: 104857600,
+          limitAmount: 60,
+          type: 'simple',
+          inputStage: {
+            stage: 'FETCH',
+            inputStage: {
+              stage: 'IXSCAN',
+              keyPattern: {
+                note: 1,
+                date: -1
+              },
+              indexName: 'note_1_date_-1',
+              isMultiKey: false,
+              multiKeyPaths: {
+                note: [],
+                date: []
+              },
+              isUnique: false,
+              isSparse: false,
+              isPartial: false,
+              indexVersion: 2,
+              direction: 'forward',
+              indexBounds: {
+                note: [
+                  '[1, 1]'
+                ],
+                date: [
+                  '[MaxKey, MinKey]'
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 20,
+    executionTimeMillis: 0,
+    totalKeysExamined: 314,
+    totalDocsExamined: 314,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_SIMPLE',
+      nReturned: 20,
+      executionTimeMillisEstimate: 0,
+      works: 376,
+      advanced: 20,
+      needTime: 355,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      transformBy: {
+        _id: 1,
+        note: 1,
+        commentaire: 1,
+        date: 1
+      },
+      inputStage: {
+        stage: 'SKIP',
+        nReturned: 20,
+        executionTimeMillisEstimate: 0,
+        works: 376,
+        advanced: 20,
+        needTime: 355,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        skipAmount: 40,
+        inputStage: {
+          stage: 'SORT',
+          nReturned: 60,
+          executionTimeMillisEstimate: 0,
+          works: 376,
+          advanced: 60,
+          needTime: 315,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 1,
+          sortPattern: {
+            date: -1,
+            _id: 1
+          },
+          memLimit: 104857600,
+          limitAmount: 60,
+          type: 'simple',
+          totalDataSizeSorted: 14230,
+          usedDisk: false,
+          spills: 0,
+          spilledDataStorageSize: 0,
+          inputStage: {
+            stage: 'FETCH',
+            nReturned: 314,
+            executionTimeMillisEstimate: 0,
+            works: 315,
+            advanced: 314,
+            needTime: 0,
+            needYield: 0,
+            saveState: 0,
+            restoreState: 0,
+            isEOF: 1,
+            docsExamined: 314,
+            alreadyHasObj: 0,
+            inputStage: {
+              stage: 'IXSCAN',
+              nReturned: 314,
+              executionTimeMillisEstimate: 0,
+              works: 315,
+              advanced: 314,
+              needTime: 0,
+              needYield: 0,
+              saveState: 0,
+              restoreState: 0,
+              isEOF: 1,
+              keyPattern: {
+                note: 1,
+                date: -1
+              },
+              indexName: 'note_1_date_-1',
+              isMultiKey: false,
+              multiKeyPaths: {
+                note: [],
+                date: []
+              },
+              isUnique: false,
+              isSparse: false,
+              isPartial: false,
+              indexVersion: 2,
+              direction: 'forward',
+              indexBounds: {
+                note: [
+                  '[1, 1]'
+                ],
+                date: [
+                  '[MaxKey, MinKey]'
+                ]
+              },
+              keysExamined: 314,
+              seeks: 1,
+              dupsTested: 0,
+              dupsDropped: 0
+            }
+          }
+        }
+      }
+    }
+  },
+  queryShapeHash: '0CB45A9C5F0E2A6F7D901E437B9E51C50CFDF5F04C27CA2E698C143EF1A43478',
+  command: {
+    find: 'avis',
+    filter: {
+      note: 1
+    },
+    sort: {
+      date: -1,
+      _id: 1
+    },
+    projection: {
+      _id: 1,
+      note: 1,
+      commentaire: 1,
+      date: 1
+    },
+    skip: 40,
+    limit: 20,
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+
+=== 4.2 requête 2-g ===
+Avant index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.trajets',
+    parsedQuery: {
+      '$and': [
+        {
+          'depart.date': {
+            '$lt': ISODate('2025-02-01T00:00:00.000Z')
+          }
+        },
+        {
+          'depart.date': {
+            '$gte': ISODate('2025-01-01T00:00:00.000Z')
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '20B2D476',
+    planCacheShapeHash: '20B2D476',
+    planCacheKey: 'CFAB51D9',
+    optimizationTimeMillis: 68,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'SORT',
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'default',
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: {
+            'depart.date': 1,
+            distance_km: -1
+          },
+          indexName: 'depart.date_1_distance_km_-1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'depart.date': [],
+            distance_km: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'depart.date': [
+              '[new Date(1735689600000), new Date(1738368000000))'
+            ],
+            distance_km: [
+              '[MaxKey, MinKey]'
+            ]
+          }
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'SORT',
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'simple',
+        inputStage: {
+          stage: 'FETCH',
+          inputStage: {
+            stage: 'IXSCAN',
+            keyPattern: {
+              'depart.date': -1,
+              usager_id: 1,
+              'velo.type': 1
+            },
+            indexName: 'depart.date_-1_usager_id_1_velo.type_1',
+            isMultiKey: false,
+            multiKeyPaths: {
+              'depart.date': [],
+              usager_id: [],
+              'velo.type': []
+            },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: {
+              'depart.date': [
+                '(new Date(1738368000000), new Date(1735689600000)]'
+              ],
+              usager_id: [
+                '[MinKey, MaxKey]'
+              ],
+              'velo.type': [
+                '[MinKey, MaxKey]'
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 10,
+    executionTimeMillis: 68,
+    totalKeysExamined: 10682,
+    totalDocsExamined: 10,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 10,
+      executionTimeMillisEstimate: 10,
+      works: 10694,
+      advanced: 10,
+      needTime: 10683,
+      needYield: 0,
+      saveState: 4,
+      restoreState: 4,
+      isEOF: 1,
+      docsExamined: 10,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'SORT',
+        nReturned: 10,
+        executionTimeMillisEstimate: 10,
+        works: 10694,
+        advanced: 10,
+        needTime: 10683,
+        needYield: 0,
+        saveState: 4,
+        restoreState: 4,
+        isEOF: 1,
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'default',
+        totalDataSizeSorted: 730,
+        usedDisk: false,
+        spills: 0,
+        spilledDataStorageSize: 0,
+        inputStage: {
+          stage: 'IXSCAN',
+          nReturned: 10682,
+          executionTimeMillisEstimate: 0,
+          works: 10683,
+          advanced: 10682,
+          needTime: 0,
+          needYield: 0,
+          saveState: 4,
+          restoreState: 4,
+          isEOF: 1,
+          keyPattern: {
+            'depart.date': 1,
+            distance_km: -1
+          },
+          indexName: 'depart.date_1_distance_km_-1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'depart.date': [],
+            distance_km: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'depart.date': [
+              '[new Date(1735689600000), new Date(1738368000000))'
+            ],
+            distance_km: [
+              '[MaxKey, MinKey]'
+            ]
+          },
+          keysExamined: 10682,
+          seeks: 1,
+          dupsTested: 0,
+          dupsDropped: 0
+        }
+      }
+    }
+  },
+  queryShapeHash: '1BEE2DED9EB8080CCAE22C1450603FE3D56C035D21047BF163F3043873163696',
+  command: {
+    find: 'trajets',
+    filter: {
+      'depart.date': {
+        '$gte': ISODate('2025-01-01T00:00:00.000Z'),
+        '$lt': ISODate('2025-02-01T00:00:00.000Z')
+      }
+    },
+    sort: {
+      distance_km: -1
+    },
+    limit: 10,
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+Après index :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.trajets',
+    parsedQuery: {
+      '$and': [
+        {
+          'depart.date': {
+            '$lt': ISODate('2025-02-01T00:00:00.000Z')
+          }
+        },
+        {
+          'depart.date': {
+            '$gte': ISODate('2025-01-01T00:00:00.000Z')
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: '20B2D476',
+    planCacheShapeHash: '20B2D476',
+    planCacheKey: 'CFAB51D9',
+    optimizationTimeMillis: 24,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'SORT',
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'default',
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: {
+            'depart.date': 1,
+            distance_km: -1
+          },
+          indexName: 'depart.date_1_distance_km_-1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'depart.date': [],
+            distance_km: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'depart.date': [
+              '[new Date(1735689600000), new Date(1738368000000))'
+            ],
+            distance_km: [
+              '[MaxKey, MinKey]'
+            ]
+          }
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'SORT',
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'simple',
+        inputStage: {
+          stage: 'FETCH',
+          inputStage: {
+            stage: 'IXSCAN',
+            keyPattern: {
+              'depart.date': -1,
+              usager_id: 1,
+              'velo.type': 1
+            },
+            indexName: 'depart.date_-1_usager_id_1_velo.type_1',
+            isMultiKey: false,
+            multiKeyPaths: {
+              'depart.date': [],
+              usager_id: [],
+              'velo.type': []
+            },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: {
+              'depart.date': [
+                '(new Date(1738368000000), new Date(1735689600000)]'
+              ],
+              usager_id: [
+                '[MinKey, MaxKey]'
+              ],
+              'velo.type': [
+                '[MinKey, MaxKey]'
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 10,
+    executionTimeMillis: 24,
+    totalKeysExamined: 10682,
+    totalDocsExamined: 10,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 10,
+      executionTimeMillisEstimate: 8,
+      works: 10694,
+      advanced: 10,
+      needTime: 10683,
+      needYield: 0,
+      saveState: 2,
+      restoreState: 2,
+      isEOF: 1,
+      docsExamined: 10,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'SORT',
+        nReturned: 10,
+        executionTimeMillisEstimate: 8,
+        works: 10694,
+        advanced: 10,
+        needTime: 10683,
+        needYield: 0,
+        saveState: 2,
+        restoreState: 2,
+        isEOF: 1,
+        sortPattern: {
+          distance_km: -1
+        },
+        memLimit: 104857600,
+        limitAmount: 10,
+        type: 'default',
+        totalDataSizeSorted: 730,
+        usedDisk: false,
+        spills: 0,
+        spilledDataStorageSize: 0,
+        inputStage: {
+          stage: 'IXSCAN',
+          nReturned: 10682,
+          executionTimeMillisEstimate: 8,
+          works: 10683,
+          advanced: 10682,
+          needTime: 0,
+          needYield: 0,
+          saveState: 2,
+          restoreState: 2,
+          isEOF: 1,
+          keyPattern: {
+            'depart.date': 1,
+            distance_km: -1
+          },
+          indexName: 'depart.date_1_distance_km_-1',
+          isMultiKey: false,
+          multiKeyPaths: {
+            'depart.date': [],
+            distance_km: []
+          },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            'depart.date': [
+              '[new Date(1735689600000), new Date(1738368000000))'
+            ],
+            distance_km: [
+              '[MaxKey, MinKey]'
+            ]
+          },
+          keysExamined: 10682,
+          seeks: 1,
+          dupsTested: 0,
+          dupsDropped: 0
+        }
+      }
+    }
+  },
+  queryShapeHash: '1BEE2DED9EB8080CCAE22C1450603FE3D56C035D21047BF163F3043873163696',
+  command: {
+    find: 'trajets',
+    filter: {
+      'depart.date': {
+        '$gte': ISODate('2025-01-01T00:00:00.000Z'),
+        '$lt': ISODate('2025-02-01T00:00:00.000Z')
+      }
+    },
+    sort: {
+      distance_km: -1
+    },
+    limit: 10,
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+
+=== 4.2 requête 3-e ===
+Avant index :
+{
+  explainVersion: '1',
+  stages: [
+    {
+      '$cursor': {
+        queryPlanner: {
+          namespace: 'velocite.trajets',
+          parsedQuery: {},
+          indexFilterSet: false,
+          queryHash: '7FD73FD4',
+          planCacheShapeHash: '7FD73FD4',
+          planCacheKey: 'E8F8BD1C',
+          optimizationTimeMillis: 1,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'PROJECTION_SIMPLE',
+            transformBy: {
+              incidents: 1,
+              _id: 0
+            },
+            inputStage: {
+              stage: 'COLLSCAN',
+              direction: 'forward'
+            }
+          },
+          rejectedPlans: []
+        },
+        executionStats: {
+          executionSuccess: true,
+          nReturned: 199708,
+          executionTimeMillis: 361,
+          totalKeysExamined: 0,
+          totalDocsExamined: 199708,
+          executionStages: {
+            isCached: false,
+            stage: 'PROJECTION_SIMPLE',
+            nReturned: 199708,
+            executionTimeMillisEstimate: 228,
+            works: 199709,
+            advanced: 199708,
+            needTime: 0,
+            needYield: 0,
+            saveState: 32,
+            restoreState: 32,
+            isEOF: 1,
+            transformBy: {
+              incidents: 1,
+              _id: 0
+            },
+            inputStage: {
+              stage: 'COLLSCAN',
+              nReturned: 199708,
+              executionTimeMillisEstimate: 34,
+              works: 199709,
+              advanced: 199708,
+              needTime: 0,
+              needYield: 0,
+              saveState: 32,
+              restoreState: 32,
+              isEOF: 1,
+              direction: 'forward',
+              docsExamined: 199708
+            }
+          }
+        }
+      },
+      nReturned: Long('199708'),
+      executionTimeMillisEstimate: Long('288')
+    },
+    {
+      '$unwind': {
+        path: '$incidents'
+      },
+      nReturned: Long('5981'),
+      executionTimeMillisEstimate: Long('347')
+    },
+    {
+      '$group': {
+        _id: '$incidents.type',
+        nombre_incidents: {
+          '$sum': {
+            '$const': 1
+          }
+        }
+      },
+      maxAccumulatorMemoryUsageBytes: {
+        nombre_incidents: Long('680')
+      },
+      totalOutputDataSizeBytes: Long('1225'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      numBytesSpilledEstimate: Long('0'),
+      spilledRecords: Long('0'),
+      nReturned: Long('5'),
+      executionTimeMillisEstimate: Long('353')
+    },
+    {
+      '$sort': {
+        sortKey: {
+          nombre_incidents: -1
+        },
+        limit: Long('3')
+      },
+      totalDataSizeSortedBytesEstimate: Long('759'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('3'),
+      executionTimeMillisEstimate: Long('353')
+    }
+  ],
+  queryShapeHash: 'E0223528BFB66F4171CE3CA77CC4D0FB5DCF91520D2F52D26E0E34A47451EB7F',
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    aggregate: 'trajets',
+    pipeline: [
+      {
+        '$unwind': '$incidents'
+      },
+      {
+        '$group': {
+          _id: '$incidents.type',
+          nombre_incidents: {
+            '$sum': 1
+          }
+        }
+      },
+      {
+        '$sort': {
+          nombre_incidents: -1
+        }
+      },
+      {
+        '$limit': 3
+      }
+    ],
+    cursor: {},
+    '$db': 'velocite'
+  },
+  ok: 1
+}
+Après index :
+{
+  explainVersion: '1',
+  stages: [
+    {
+      '$cursor': {
+        queryPlanner: {
+          namespace: 'velocite.trajets',
+          parsedQuery: {},
+          indexFilterSet: false,
+          queryHash: '7FD73FD4',
+          planCacheShapeHash: '7FD73FD4',
+          planCacheKey: 'E8F8BD1C',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'PROJECTION_SIMPLE',
+            transformBy: {
+              incidents: 1,
+              _id: 0
+            },
+            inputStage: {
+              stage: 'COLLSCAN',
+              direction: 'forward'
+            }
+          },
+          rejectedPlans: []
+        },
+        executionStats: {
+          executionSuccess: true,
+          nReturned: 199708,
+          executionTimeMillis: 344,
+          totalKeysExamined: 0,
+          totalDocsExamined: 199708,
+          executionStages: {
+            isCached: false,
+            stage: 'PROJECTION_SIMPLE',
+            nReturned: 199708,
+            executionTimeMillisEstimate: 208,
+            works: 199709,
+            advanced: 199708,
+            needTime: 0,
+            needYield: 0,
+            saveState: 33,
+            restoreState: 33,
+            isEOF: 1,
+            transformBy: {
+              incidents: 1,
+              _id: 0
+            },
+            inputStage: {
+              stage: 'COLLSCAN',
+              nReturned: 199708,
+              executionTimeMillisEstimate: 112,
+              works: 199709,
+              advanced: 199708,
+              needTime: 0,
+              needYield: 0,
+              saveState: 33,
+              restoreState: 33,
+              isEOF: 1,
+              direction: 'forward',
+              docsExamined: 199708
+            }
+          }
+        }
+      },
+      nReturned: Long('199708'),
+      executionTimeMillisEstimate: Long('267')
+    },
+    {
+      '$unwind': {
+        path: '$incidents'
+      },
+      nReturned: Long('5981'),
+      executionTimeMillisEstimate: Long('326')
+    },
+    {
+      '$group': {
+        _id: '$incidents.type',
+        nombre_incidents: {
+          '$sum': {
+            '$const': 1
+          }
+        }
+      },
+      maxAccumulatorMemoryUsageBytes: {
+        nombre_incidents: Long('680')
+      },
+      totalOutputDataSizeBytes: Long('1225'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      numBytesSpilledEstimate: Long('0'),
+      spilledRecords: Long('0'),
+      nReturned: Long('5'),
+      executionTimeMillisEstimate: Long('338')
+    },
+    {
+      '$sort': {
+        sortKey: {
+          nombre_incidents: -1
+        },
+        limit: Long('3')
+      },
+      totalDataSizeSortedBytesEstimate: Long('759'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('3'),
+      executionTimeMillisEstimate: Long('338')
+    }
+  ],
+  queryShapeHash: 'E0223528BFB66F4171CE3CA77CC4D0FB5DCF91520D2F52D26E0E34A47451EB7F',
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    aggregate: 'trajets',
+    pipeline: [
+      {
+        '$unwind': '$incidents'
+      },
+      {
+        '$group': {
+          _id: '$incidents.type',
+          nombre_incidents: {
+            '$sum': 1
+          }
+        }
+      },
+      {
+        '$sort': {
+          nombre_incidents: -1
+        }
+      },
+      {
+        '$limit': 3
+      }
+    ],
+    cursor: {},
+    '$db': 'velocite'
+  },
+  ok: 1
+}
+
+=== 4.3 – trajets électriques d'un usager, du plus récent au plus ancien ===
+Index 1 :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.trajets',
+    parsedQuery: {
+      '$and': [
+        {
+          usager_id: {
+            '$eq': 'U00001'
+          }
+        },
+        {
+          'velo.type': {
+            '$eq': 'electrique'
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: 'AC4D894F',
+    planCacheShapeHash: 'AC4D894F',
+    planCacheKey: 'E4D65DF3',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: {
+          usager_id: 1,
+          'velo.type': 1,
+          'depart.date': -1
+        },
+        indexName: 'usager_id_1_velo.type_1_depart.date_-1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          usager_id: [],
+          'velo.type': [],
+          'depart.date': []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          usager_id: [
+            '["U00001", "U00001"]'
+          ],
+          'velo.type': [
+            '["electrique", "electrique"]'
+          ],
+          'depart.date': [
+            '[MaxKey, MinKey]'
+          ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 960,
+    executionTimeMillis: 2,
+    totalKeysExamined: 960,
+    totalDocsExamined: 960,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 960,
+      executionTimeMillisEstimate: 0,
+      works: 961,
+      advanced: 960,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      docsExamined: 960,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 960,
+        executionTimeMillisEstimate: 0,
+        works: 961,
+        advanced: 960,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        keyPattern: {
+          usager_id: 1,
+          'velo.type': 1,
+          'depart.date': -1
+        },
+        indexName: 'usager_id_1_velo.type_1_depart.date_-1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          usager_id: [],
+          'velo.type': [],
+          'depart.date': []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          usager_id: [
+            '["U00001", "U00001"]'
+          ],
+          'velo.type': [
+            '["electrique", "electrique"]'
+          ],
+          'depart.date': [
+            '[MaxKey, MinKey]'
+          ]
+        },
+        keysExamined: 960,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  queryShapeHash: 'C4F5E80CC4595130E5D74C007D0BFCFBFEFE76687945C7D500D4BB6D7688E649',
+  command: {
+    find: 'trajets',
+    filter: {
+      usager_id: 'U00001',
+      'velo.type': 'electrique'
+    },
+    sort: {
+      'depart.date': -1
+    },
+    hint: {
+      usager_id: 1,
+      'velo.type': 1,
+      'depart.date': -1
+    },
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+Index 2 :
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'velocite.trajets',
+    parsedQuery: {
+      '$and': [
+        {
+          usager_id: {
+            '$eq': 'U00001'
+          }
+        },
+        {
+          'velo.type': {
+            '$eq': 'electrique'
+          }
+        }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: 'AC4D894F',
+    planCacheShapeHash: 'AC4D894F',
+    planCacheKey: 'E4D65DF3',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      filter: {
+        '$and': [
+          {
+            usager_id: {
+              '$eq': 'U00001'
+            }
+          },
+          {
+            'velo.type': {
+              '$eq': 'electrique'
+            }
+          }
+        ]
+      },
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: {
+          'depart.date': -1,
+          usager_id: 1,
+          'velo.type': 1
+        },
+        indexName: 'depart.date_-1_usager_id_1_velo.type_1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          'depart.date': [],
+          usager_id: [],
+          'velo.type': []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          'depart.date': [
+            '[MaxKey, MinKey]'
+          ],
+          usager_id: [
+            '[MinKey, MaxKey]'
+          ],
+          'velo.type': [
+            '[MinKey, MaxKey]'
+          ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 960,
+    executionTimeMillis: 343,
+    totalKeysExamined: 199708,
+    totalDocsExamined: 199708,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      filter: {
+        '$and': [
+          {
+            usager_id: {
+              '$eq': 'U00001'
+            }
+          },
+          {
+            'velo.type': {
+              '$eq': 'electrique'
+            }
+          }
+        ]
+      },
+      nReturned: 960,
+      executionTimeMillisEstimate: 337,
+      works: 199709,
+      advanced: 960,
+      needTime: 198748,
+      needYield: 0,
+      saveState: 24,
+      restoreState: 24,
+      isEOF: 1,
+      docsExamined: 199708,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 199708,
+        executionTimeMillisEstimate: 91,
+        works: 199709,
+        advanced: 199708,
+        needTime: 0,
+        needYield: 0,
+        saveState: 24,
+        restoreState: 24,
+        isEOF: 1,
+        keyPattern: {
+          'depart.date': -1,
+          usager_id: 1,
+          'velo.type': 1
+        },
+        indexName: 'depart.date_-1_usager_id_1_velo.type_1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          'depart.date': [],
+          usager_id: [],
+          'velo.type': []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          'depart.date': [
+            '[MaxKey, MinKey]'
+          ],
+          usager_id: [
+            '[MinKey, MaxKey]'
+          ],
+          'velo.type': [
+            '[MinKey, MaxKey]'
+          ]
+        },
+        keysExamined: 199708,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  queryShapeHash: 'C4F5E80CC4595130E5D74C007D0BFCFBFEFE76687945C7D500D4BB6D7688E649',
+  command: {
+    find: 'trajets',
+    filter: {
+      usager_id: 'U00001',
+      'velo.type': 'electrique'
+    },
+    sort: {
+      'depart.date': -1
+    },
+    hint: {
+      'depart.date': -1,
+      usager_id: 1,
+      'velo.type': 1
+    },
+    '$db': 'velocite'
+  },
+  serverInfo: {
+    host: 'MacBook-Air-de-felgines.local',
+    port: 27018,
+    version: '8.0.32',
+    gitVersion: 'f9eb55a7cc900f33a722a5b32a0fdbf54385c749'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+
+=== 4.4 – index unique sur usagers.email ===
+Avant nettoyage :
+Index build failed: c647a15d-440e-498e-91fc-51469b40f141: Collection velocite_brute.usagers ( c12d6d53-c2e3-4fd2-80f4-1860a5a5fc9d ) :: caused by :: E11000 duplicate key error collection: velocite_brute.usagers index: email_1 dup key: { email: "amel.diallo255@exemple.fr" }
+Après nettoyage :
+email_1
+
+=== 4.4 – index sur usagers.badges ===
+badges_1
+
+=== 4.5 – taille des index de trajets ===
+18391040
