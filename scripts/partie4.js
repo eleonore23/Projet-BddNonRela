@@ -37,14 +37,14 @@ print("=== 4.2 requête 2-h ===");
 db.avis.find(
   { note:1}, 
   {_id:1, note: 1, commentaire: 1, date: 1}
-).hint({$natural:1}).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
+).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
 
-db.trajets.createIndex({note: 1, date: -1});    
+db.avis.createIndex({note: 1, date: -1});    
 
 db.avis.find(
   { note:1}, 
   {_id:1, note: 1, commentaire: 1, date: 1}
-).hint({$natural:1}).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
+).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
 
 print("=== 4.2 requête 3-e ===");
 db.trajets.aggregate([
