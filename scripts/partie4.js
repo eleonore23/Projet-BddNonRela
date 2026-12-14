@@ -1,6 +1,3 @@
-// partie4.js – Projet VéloCité – Modélisation et indexation
-// Lancement : mongosh --file partie4.js
-
 db = db.getSiblingDB("velocite");
 
 // 4.1 Critique du modèle : rédigée dans le rapport (pas de code)
