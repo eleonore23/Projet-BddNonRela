@@ -6,6 +6,19 @@ db = db.getSiblingDB("velocite");
 // Pour chacune : explain("executionStats") avant, création de l'index, explain après.
 // Relever : stage, totalKeysExamined, totalDocsExamined, nReturned, executionTimeMillis.
 print("=== 4.2 requête 2-g ===");
+db.trajets.find(
+  { "depart.date": { $gte: ISODate("2025-01-01T00:00:00Z"), $lt: ISODate("2025-02-01T00:00:00Z") }}, 
+  {_id: 1, "depart.date": 1, distance_km: 1}
+).sort({distance_km: -1, _id: 1}).limit(10).explain("executionStats");
+
+db.trajets.createIndex({ "depart.date": 1, distance_km: -1});
+
+db.trajets.find(
+  { "depart.date": { $gte: ISODate("2025-01-01T00:00:00Z"), $lt: ISODate("2025-02-01T00:00:00Z") }}, 
+  {_id: 1, "depart.date": 1, distance_km: 1}
+).sort({distance_km: -1, _id: 1}).limit(10).explain("executionStats");
+
+print("=== 4.2 requête 2-b ===");
 db.usagers.find(
   { age: {$lt: 25}, "abonnement.formule": "annuel"}, 
   {_id: 1, nom: 1, prenom: 1, age: 1, "abonnement.formule": 1}
@@ -17,19 +30,6 @@ db.usagers.find(
   { age: {$lt: 25}, "abonnement.formule": "annuel"}, 
   {_id: 1, nom: 1, prenom: 1, age: 1, "abonnement.formule": 1}
 ).explain("executionStats");
-
-print("=== 4.2 requête 2-b ===");
-db.avis.find(
-  { note:1}, 
-  {_id:1, note: 1, commentaire: 1, date: 1}
-).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
-
-db.avis.createIndex({note: 1, date: -1});
-
-db.avis.find(
-  { note:1}, 
-  {_id:1, note: 1, commentaire: 1, date: 1}
-).sort({date: -1, _id: 1}).skip(40).limit(20).explain("executionStats");
 
 
 
