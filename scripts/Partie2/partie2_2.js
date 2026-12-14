@@ -1,4 +1,4 @@
-const base = db.getSiblingDB("velocite");
+const base = db.getSiblingDB("velocite_brute");
 
 print("Capacites (type string) :", base.stations.countDocuments({capacite: {$type: "string"}}));
 print("Ages (type string) :", base.usagers.countDocuments({age: {$type: "string"}}));
